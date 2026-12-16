@@ -1,0 +1,24 @@
+{
+  "name": "Pinkbyte",
+  "description": "A pink pocket player with bubble lyrics, character pairs and a pixel font.",
+  "preview": "preview.png",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "readme": "README.md",
+  "include": [
+    "https://cdn.jsdelivr.net/gh/luuuwuly/Pinkbyte@main/theme.js"
+  ],
+  "tags": [
+    "pink",
+    "pixel",
+    "lyrics",
+    "light"
+  ],
+  "authors": [
+    {
+      "name": "luuuwuly",
+      "url": "https://github.com/luuuwuly"
+    }
+  ],
+  "branch": "main"
+}
