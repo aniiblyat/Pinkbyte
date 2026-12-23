@@ -7,7 +7,7 @@
  <section class="phone" hidden><div class="speaker"></div><div class="lcd"><small>▂▃▅ &nbsp; BUNNY FM &nbsp; ♡ 100%</small><div class="disc"></div><b></b><span></span></div>
  <div class="hinge"></div><div class="keys"><button aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c6 0 8 14 14 14h2m-4-4 4 4-4 4M3 19h2q2 0 4-3M14 8q2-3 5-3h2m-4-4 4 4-4 4"/></svg></button><button aria-label="Previous track">◀◀</button><button aria-label="Play or pause">▶</button><button aria-label="Next track">▶▶</button><button aria-label="Repeat" title="Repeat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V9q0-4 4-4h13l-3-3m0 6 3-3M21 13v2q0 4-4 4H4l3 3m0-6-3 3"/></svg><sup></sup></button></div>
  <button class="bake">🍪 Open a fortune cookie</button><div class="note" role="status">One sweet message per tap.</div>
- <div class="switches"><select aria-label="Phone finish"><option value="denim">Denim</option><option value="berry">Berry</option><option value="mint">Mint</option></select><label><input type="checkbox"> Still</label><button class="close">Close</button></div></section>`;
+ <div class="switches"><select aria-label="App colors"><option value="denim">Denim</option><option value="berry">Berry</option><option value="mint">Mint</option></select><label><input type="checkbox"> Still</label><button class="close">Close</button></div></section>`;
  document.body.append(box);
  const q=s=>box.querySelector(s),call=q('.call'),phone=q('.phone'),keys=box.querySelectorAll('.keys button');
  function open(on){phone.hidden=!on;call.setAttribute('aria-expanded',String(on));if(!on)call.focus()}
@@ -27,6 +27,9 @@
   if(!box.isConnected){clearInterval(timer);return}
   const bar=document.querySelector('[data-testid="now-playing-bar"]')?.getBoundingClientRect();
   if(bar?.height)box.style.bottom=Math.max(14,innerHeight-bar.top+10)+'px';
+  const lyrics=document.querySelector('.Ii0P5lvVrAzHgsutQTVz')||document.querySelector('[data-testid="lyrics-container"]')||document.querySelector('.Root__lyrics-cinema')||document.querySelector('.J4_kkGYm5hjbZlztykxr,.lyrics-line--active')?.closest('.Root__cinema-view');
+  const last=document.querySelector('[data-cc-lyrics]');
+  if(last!==lyrics){last?.removeAttribute('data-cc-lyrics');lyrics?.setAttribute('data-cc-lyrics','')}
   const song=P.data?.item;
   q('.lcd b').textContent=song?.name||'Cookie Call';
   q('.lcd span').textContent=song?.artists?.map(a=>a.name).join(', ')||'Pick a track';
