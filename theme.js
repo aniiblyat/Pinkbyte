@@ -82,9 +82,22 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
  <div id="actions"><button id="reroll">Shuffle</button><button id="lockPair">Lock pair</button><button id="saveMood">Save for song</button><button id="clearMood">Forget mood</button></div>
  <small>Auto checks genre first, then song details and artist hints. Mix is the fallback.</small></div><div id="options"></div><div id="picks"><button id="leftPick">Left GIF</button><button id="rightPick">Right GIF</button><button id="originals">Clear uploads</button></div><input hidden type="file" id="leftFile" accept="image/gif,image/png,image/webp"><input hidden type="file" id="rightFile" accept="image/gif,image/png,image/webp"><label>Effect volume<input id="level" type="range" min="0" max="100"></label>
  <small id="info">Open Lyrics for synced messages. GIFs up to 1.5 MB per side. Reduced motion hides dancers.</small>
- <button id="reset">Reset preferences</button></section>`;
+ <small>Optional · Send a random installation ID once to Lulu’s site. Only its hash is saved for counting. No account or listening data.</small><button id="countMe">Count my installation</button><button id="reset">Reset preferences</button></section>`;
  document.body.append(host);
  const $=id=>root.getElementById(id),key='pinkbyte.v1',defaults={pack:'Chiikawa',mood:'Auto',thinking:true,buddy:'Perched',paper:'Polka dots',pixel:true,bounce:true,dancers:true,bubbleOn:true,custom:true,tones:false,clicks:false,level:25};
+ const countKey='pinkbyte.activation.v1',countButton=$('countMe');
+ if(localStorage.getItem(countKey+'.sent'))countButton.hidden=true;
+ countButton.onclick=async()=>{
+  countButton.disabled=true;
+  try{
+   const id=localStorage.getItem(countKey)||crypto.randomUUID();
+   localStorage.setItem(countKey,id);
+   const r=await fetch('https://luuuwuly.luushelf.workers.dev/theme-count',{method:'POST',body:'pinkbyte:'+id,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+   if(r.status!==204)throw Error();
+   localStorage.setItem(countKey+'.sent','1');countButton.textContent='Counted · thank you!';
+  }catch{countButton.disabled=false;countButton.textContent='Could not send · retry'}
+ };
+
  let cfg={...defaults},hiddenControl,playing,audio,drag=false,wall='',lastX=80,lastY=80;
  try{Object.assign(cfg,JSON.parse(localStorage.getItem(key)));wall=localStorage.getItem(key+'.wall')||''}catch{}
  if(cfg.pack!=='Pixel')cfg.pack='Chiikawa';

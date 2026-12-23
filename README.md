@@ -17,3 +17,6 @@ Open **♡ Pinkbyte** above the playback bar. Under **Character set**, choose **
 Settings, song preferences and custom images stay in local storage. The Marketplace version loads theme.js from jsDelivr and requests character media from Tenor. The theme processes backgrounds locally during playback. Edges can vary by clip. Network availability, browser support and changes to the desktop player can affect the results.
 
 This is an independent fan theme. Spotify, Spicetify, Tenor and the character owners are unaffiliated. Linked artwork remains with its respective owners. Pixelify Sans is included under the SIL Open Font License in OFL.txt.
+
+### Optional installation count
+Clicking the count button in settings sends the theme name and a random locally saved installation ID to https://luuuwuly.luushelf.workers.dev/theme-count once. The database stores a hash for deduplication. The request does not include Spotify account details or listening history. Like other web requests, the host sees your network address. Skip the button to send nothing for this count. Clearing storage or switching devices can create another ID. The total includes past opt-ins even after uninstalling and is not a verified user count.
