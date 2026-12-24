@@ -27,3 +27,6 @@ html:not([data-pb-plain]) :is([data-testid="entity-header"] h1,[data-testid="sea
 :is(.Root__lyrics-cinema,[data-testid="lyrics-container"],[style*="--lyrics-color-background"],.Ii0P5lvVrAzHgsutQTVz){--lyrics-color-background:#ffe4f1!important;--lyrics-color-active:#a42762!important;--lyrics-color-inactive:#744e65!important}
 .Ii0P5lvVrAzHgsutQTVz,[data-testid="lyrics-container"]{background:var(--pb-paper)!important}
 [data-pb-chat] :is(.J4_kkGYm5hjbZlztykxr,.lyrics-line,.lyrics-lyricsContent-text,.lyrics-line--active,[data-testid="lyrics-line-always-visible"]){opacity:0!important;pointer-events:none!important}
+[data-pb-liked] [data-testid="entity-header"] h1::before {
+    background: none !important;
+}
